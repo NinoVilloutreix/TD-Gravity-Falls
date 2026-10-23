@@ -1,2 +1,23 @@
-
 @import "tailwindcss";
+
+@theme inline {
+  --color-primary : var(--clr-primary);
+  --color-cream: var(--clr-cream);
+  --color-fire: var(--clr-fire);
+  --color-dark: var(--clr-dark);
+  --font-rubik: var(--font-rubik)
+}
+
+@layer base {
+  :root {
+    /* Primary */
+    --clr-primary: #572E22;
+
+    /* Neutral */
+    --clr-cream: #EDDBCD;
+    --clr-fire: #4D77FF;  
+    --clr-dark: #000000;
+    --font-rubik: "Rubik"
+    
+  }
+}
