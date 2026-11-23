@@ -1,8 +1,9 @@
 import useFetch from "./hooks/useFetch";
 import Header from "./components/Header"
-import { motion } from "motion/react";
+import Card from "./components/Card"
 
 import Logo from "./assets/GravityFalls.jpg"
+
 
 
 function App() {
@@ -11,28 +12,33 @@ function App() {
   if (isLoading) return <p>isloading</p>
   if (error) return <p>error</p>
 
-  console.log(data);
+  // console.log(data);
+  const episode = data._embedded.episodes[2].image.original;
 
-  const cast = data._embedded.cast;
-  const episodes = data._embedded.episodes;
 
-  console.log("a", characters);
-  
+  const characters = data._embedded.cast;
+
+
+  const character = characters[1].character;
+  const allCharacters = characters.map(item => item.character);
+
+
+
+  console.log("a", allCharacters);
+
 
   return (
     <div className="flex flex-col bg-cream text-primary">
       <header className="flex bg-dark justify-center p-5">
         <h1 className="text-white font-bold text-3xl">{data.name}</h1>
       </header>
-      <div className="flex justify-center flex-col gap-10 items-center font-roboto text-white bg-dark">
-        <img src={Logo} alt="Logo"></img>
-        <ul className="flex justify-center flex-wrap gap-5">
-          <Card/>
-        </ul>
+      <div className="flex flex-wrap justify-center">
+        {allCharacters.map((character, i) => (
+          <li key={i}>
+            <Card id={i} character={character} />
+          </li>
+        ))}
       </div>
-      <ul>
-      </ul>
-
     </div>
   );
 }
