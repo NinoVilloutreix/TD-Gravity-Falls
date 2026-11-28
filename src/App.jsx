@@ -23,7 +23,12 @@ function App() {
     setDetailEp(i);
   }
 
-  const { data, error, isLoading } = useFetch("https://api.tvmaze.com/shows/396?embed[]=cast&embed[]=episodes");
+  const [showID, setShowID] = useState(396);
+  const gravityFallsID = 396;
+  const onePieceID = 396;
+  const errorID = "error";
+
+  const { data, error, isLoading } = useFetch(`https://api.tvmaze.com/shows/${showID}?embed[]=cast&embed[]=episodes`);
 
 
   if (isLoading) return <p>isloading</p>
@@ -46,7 +51,9 @@ function App() {
   const casting = data._embedded.cast;
   const characters = casting.map(item => item.character);
 
-  console.log(episodes);
+  const episodesPerSeason = episodesFiltered.length;
+
+  console.log(episodesPerSeason);
 
 
 
@@ -60,11 +67,23 @@ function App() {
           <img src={Logo} tag={data.name} className="object-cover h-150"></img>
         </div>
 
-        <div className="flex px-20 md:px-50 flex-col md:flex-row gap-10 justify-between">
+        <div className="flex px-20 xl:px-50 lg:px-30 md:px-10 flex-col md:flex-row gap-10 justify-between">
 
           <div className="flex flex-col gap-10">
-            <h2 className="lg:text-5xl text-3xl font-rubikMonoOne">Discover a strange world</h2>
-            <p className="text-sm">Twin brother and sister Dipper and Mabel Pines are in for an unexpected adventure when they spend the summer with their great Uncle in the mysterious town of Gravity Falls, Oregon.</p>
+            <ul className="flex flex-col gap-10">
+              <li className="lg:text-5xl text-3xl font-rubikMonoOne">Discover a strange world</li>
+              <li className="text-sm" dangerouslySetInnerHTML={{ __html: data.summary }}></li>
+            </ul>
+            <ul className="flex items-center gap-2 text-center">
+              <li className="font-bold">Type: </li>
+              <li className="">{data.type}</li>
+            </ul>
+            <ul className="flex items-center gap-2 text-center">
+              <li className="font-bold">Genre: </li>
+              <li className="">{(data.genres).join()}</li>
+              {/* L'IA m'a conseillé la méthode join() que je ne connaissais pas. */}
+            </ul>
+
           </div>
           <div className="flex">
             <img src={data.image.original} className="object-cover w-100"></img>
@@ -113,13 +132,22 @@ function App() {
         <div className="flex flex-col gap-20 items-center ">
           <div className="flex gap-10 flex-col px-20 md:px-30">
             <h2 className="lg:text-5xl text-3xl font-rubikMonoOne">Watch two colorful seasons</h2>
-            <select value={season} onChange={handleChange} className="text-xl font-rubikMonoOne px-5 py-2 bg-dark text-cream text-center">
-              {uniqueSeasons.map((season) => (
-                <option key={season} value={season}>
-                  Season {season}
-                </option>
-              ))}
-            </select>
+            <div className="flex flex-col gap-5">
+              <select value={season} onChange={handleChange} className="text-xl font-rubikMonoOne px-5 py-2 bg-dark text-cream text-center">
+                {uniqueSeasons.map((season) => (
+                  <option key={season} value={season}>
+                    Season {season}
+                  </option>
+                ))}
+              </select>
+              <div className="flex justify-center gap-5 text-center">
+                <ul className="flex gap-2">
+                  <li className="font-bold">Episodes:</li>
+                  <li>{episodesPerSeason}</li>
+                </ul>
+              </div>
+            </div>
+
           </div>
 
           <div className="flex flex-wrap justify-center sm:gap-2 gap-0">
@@ -154,13 +182,24 @@ function App() {
                     <li className="font-bold">Rating: </li>
                     <li>{selectedEpisode.rating.average}/10</li>
                   </ul>
-                  
+
                 </div></div>
 
             </div>
           )}
         </div>
         <Footer name={data.name} />
+        <div class="flex justify-center flex-col items-center gap-10 bg-dark py-20">
+          <p>This is where you can change the series. Beware, the site might not like it.</p>
+          <div class="flex  gap-20 md:flex-row flex-col">
+            <button onClick={() => setShowID(gravityFallsID)} className="flex px-5 py-2 font-rubikMonoOne text-xl justify-center bg-cream text-primary border-2 border-primary hover:cursor-pointer hover:bg-primary hover:text-cream hover:scale-105 duration-200">
+              Gravity Falls : ID {gravityFallsID}
+            </button>
+            <button onClick={() => setShowID(gravityFallsID)} className="flex px-5 py-2 font-rubikMonoOne text-xl justify-center bg-cream text-primary border-2 border-primary hover:cursor-pointer hover:bg-primary hover:text-cream hover:scale-105 duration-200">
+              Gravity Falls : ID {gravityFallsID}
+            </button>
+          </div>
+        </div>
       </div>
     </>
   );

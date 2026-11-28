@@ -12,7 +12,8 @@ export default function CharacterCard({ character, i}) {
             <div className="flex text-center z-10 flex-col gap-3">
                 <div className="flex flex-col gap-1">
                     <h3 className="text-l font-bold">{character.name}</h3>
-                    <p className="lg:text-base text-sm">Lorem IpsumLorem IpsumLorem IpsumLorem</p>
+                    <p className="lg:text-base text-sm">Appears in Gravity Falls.</p>
+                    {/* J'aurais mis une description ici, mais l'API est incomplète : https://www.tvmaze.com/characters/72429/gravity-falls-dipper-pines */}
                 </div>
             </div>
         </article>
