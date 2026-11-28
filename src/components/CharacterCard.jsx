@@ -12,7 +12,7 @@ export default function CharacterCard({ character, i }) {
             <div className="flex text-center z-10 flex-col gap-3">
                 <div className="flex flex-col gap-1">
                     <h3 className="text-l font-bold">{character.name}</h3>
-                    <p>Lorem IpsumLorem IpsumLorem IpsumLorem</p>
+                    <p className="lg:text-base text-sm">Lorem IpsumLorem IpsumLorem IpsumLorem</p>
                 </div>
             </div>
         </article>
