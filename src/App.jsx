@@ -16,6 +16,13 @@ function App() {
   const handleChange = (e) => {
     SetSeason(e.target.value);
   }
+
+  const [detailEp, setDetailEp] = useState(null);
+  const handleDetailEp = (i) => {
+    console.log(i)
+    setDetailEp(i);
+  }
+
   const { data, error, isLoading } = useFetch("https://api.tvmaze.com/shows/396?embed[]=cast&embed[]=episodes");
 
 
@@ -24,17 +31,25 @@ function App() {
 
   // console.log(data);
   const episodes = data._embedded.episodes;
-  const seasonNumber = parseInt(season, 10)
-  const episodesFiltered = episodes.filter(item => item.season == seasonNumber)
+  const seasonNumber = parseInt(season, 10);
 
+  const allSeasons = (data._embedded.episodes).map(item => item.season);
+  const uniqueSeasons = [... new Set(allSeasons)];
+  // L'ia m'a aidé pour le Set, je ne connaissais pas.
+
+  const episodesFiltered = episodes.filter(item => item.season == seasonNumber);
+
+  const selectedEpisode = detailEp !== null
+    ? episodesFiltered[detailEp]
+    : null;
 
   const casting = data._embedded.cast;
   const characters = casting.map(item => item.character);
 
+  console.log(episodes);
 
 
 
-  console.log("a", season);
 
 
   return (
@@ -68,6 +83,7 @@ function App() {
             ))}
           </div>
 
+
         </div>
 
 
@@ -79,7 +95,7 @@ function App() {
           <img className="absolute sm:top-90 md:top-70 top-120 left-1/2 -translate-x-1/2 z-10 w-50" src={Bill} tag="Bill"></img>
           {/* Importation impossible depuis la base de données : données manquantes. Utilisation des conseils de l'IA pour trouver comment centrer.*/}
           <div className="relative overflow-hidden w-full h-120">
-            <svg   className="absolute left-1/2 -bottom-60 -translate-x-1/2 w-[1840px] max-w-none h-auto" preserveAspectRatio="xMidYMid slice" width="1440" height="544" viewBox="0 0 1440 544" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg className="absolute left-1/2 -bottom-60 -translate-x-1/2 w-[1840px] max-w-none h-auto" preserveAspectRatio="xMidYMid slice" width="1440" height="544" viewBox="0 0 1440 544" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M-68.0813 404.12C61.9187 307.62 6.4187 286.12 61.9187 179.62C117.419 73.1202 136.419 71.6202 183.419 86.6202C142.919 91.6202 37.9187 182.62 139.419 221.62C240.919 260.62 161.419 202.12 183.419 161.12C194.919 208.12 278.419 260.62 262.919 179.62C247.419 98.6203 292.919 24.1201 341.919 86.6202C262.919 61.1202 252.419 129.12 301.419 161.12C350.419 193.12 399.419 162.62 341.919 135.62C295.919 114.02 351.085 111.954 384.419 113.62C359.752 112.454 320.819 115.22 362.419 135.62C414.419 161.12 420.919 150.12 341.919 250.12C262.919 350.12 633.419 328.761 508.919 262.12C384.419 195.479 409.919 137.12 465.419 149.12C514.156 159.658 539.373 113.902 510.598 111.737C505.985 111.882 500.934 112.487 495.419 113.62C501.572 111.975 506.605 111.436 510.598 111.737C567.037 109.966 557.992 177.14 534.419 189.62C508.919 203.12 522.919 292.62 578.419 262.12C633.919 231.62 580.419 161.12 617.419 161.12C606.919 209.62 618.919 338.12 681.419 316.12C743.919 294.12 637.419 221.62 681.419 221.62C725.419 221.62 754.419 198.12 733.919 179.62C770.919 179.62 723.919 208.12 733.919 262.12C743.919 316.12 814.919 338.12 802.919 284.12C790.919 230.12 721.919 282.12 762.419 221.62C802.919 161.12 900.419 155.62 831.419 127.12C893.919 135.62 937.919 211.12 870.419 236.62C802.919 262.12 998.919 339.12 1012.42 250.12C1025.92 161.12 841.919 102.12 941.419 71.6203C931.419 113.62 1112.92 216.62 1096.42 127.12C1079.92 37.6203 1055.42 61.1203 1040.42 81.1203C1064.92 34.6203 1089.42 59.1203 1132.42 36.6203C1175.42 14.1203 1124.92 2.62031 1117.92 19.6203C1116.92 -12.3797 1212.42 -22.3796 1186.92 127.12C1161.42 276.62 1271.42 356.62 1281.42 236.62C1291.42 116.62 1159.92 106.62 1239.42 71.6203C1212.42 105.12 1285.42 183.12 1342.92 161.12C1400.42 139.12 1262.92 111.12 1306.42 87.1204C1317.42 105.62 1456.92 83.6205 1420.42 131.62C1383.92 179.62 1432.92 300.62 1432.92 257.12C1432.92 213.62 1389.92 155.12 1447.42 179.62C1504.44 203.915 1505.9 175.11 1507.38 145.861L1507.42 145.12C1508.62 121.52 1507.92 400.62 1507.42 543.12H-68.0813V404.12Z" fill="#4D77FF" />
             </svg>
             <svg className="absolute left-1/2 top-40 -translate-x-1/2 w-[1840px] max-w-none h-auto z-10" width="1528" height="331" viewBox="0 0 1528 331" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -97,22 +113,54 @@ function App() {
         <div className="flex flex-col gap-20 items-center ">
           <div className="flex gap-10 flex-col px-20 md:px-30">
             <h2 className="lg:text-5xl text-3xl font-rubikMonoOne">Watch two colorful seasons</h2>
-            <select value={season} onChange={handleChange} className="text-lg px-5 py-2 bg-dark text-cream text-center">
-              <option value="1">Season 1</option>
-              <option value="2">Season 2</option>
+            <select value={season} onChange={handleChange} className="text-xl font-rubikMonoOne px-5 py-2 bg-dark text-cream text-center">
+              {uniqueSeasons.map((season) => (
+                <option key={season} value={season}>
+                  Season {season}
+                </option>
+              ))}
             </select>
           </div>
 
           <div className="flex flex-wrap justify-center sm:gap-2 gap-0">
 
             {episodesFiltered.map((episode, i) => (
-              <li key={i}>
-                <EpisodeCard id={i} episode={episode} />
+              <li key={i} onClick={() => handleDetailEp(i)}>
+                <EpisodeCard episode={episode} />
               </li>
             ))}
           </div>
+          {detailEp !== null && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50" onClick={() => handleDetailEp(null)}>
+              <div className="w-200 bg-dark px-20 py-10 text-white flex gap-10 flex-col">
+
+                <h3 className="lg:text-5xl text-3xl font-rubikMonoOne">
+                  {selectedEpisode.name}
+                </h3>
+                <div className="flex flex-col gap-5">
+                  <img
+                    src={selectedEpisode.image.original}
+                    alt={selectedEpisode.name}
+                  />
+                  <ul class="flex flex-col">
+                    <li className="font-bold">Summary: </li>
+                    <li dangerouslySetInnerHTML={{ __html: selectedEpisode.summary }}></li>
+                  </ul>
+                  <ul class="flex flex-col">
+                    <li className="font-bold">Runtime: </li>
+                    <li>{selectedEpisode.runtime} minutes</li>
+                  </ul>
+                  <ul className="flex flex-col">
+                    <li className="font-bold">Rating: </li>
+                    <li>{selectedEpisode.rating.average}/10</li>
+                  </ul>
+                  
+                </div></div>
+
+            </div>
+          )}
         </div>
-        <Footer name={data.name}/>
+        <Footer name={data.name} />
       </div>
     </>
   );
