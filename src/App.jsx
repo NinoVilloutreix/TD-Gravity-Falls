@@ -6,6 +6,9 @@ import Footer from "./components/Footer";
 import CharacterCard from "./components/CharacterCard";
 import EpisodeCard from "./components/EpisodeCard";
 
+import ErrorPage from "./components/ErrorPage";
+import LoadingPage from "./components/LoadingPage";
+
 import Logo from "./assets/GravityFalls.jpg";
 import Bill from "./assets/bill.png";
 
@@ -25,14 +28,16 @@ function App() {
 
   const [showID, setShowID] = useState(396);
   const gravityFallsID = 396;
-  const onePieceID = 396;
+  const onePieceID = 1505;
+  const AKotSKID = 53063;
+  
   const errorID = "error";
 
   const { data, error, isLoading } = useFetch(`https://api.tvmaze.com/shows/${showID}?embed[]=cast&embed[]=episodes`);
 
 
-  if (isLoading) return <p>isloading</p>
-  if (error) return <p>error</p>
+  if (isLoading) return <LoadingPage/>
+  if (error) return <ErrorPage/>
 
   // console.log(data);
   const episodes = data._embedded.episodes;
@@ -95,9 +100,9 @@ function App() {
         <div className="flex flex-col text-center items-center gap-20">
           <h2 className="lg:text-5xl text-3xl font-rubikMonoOne">Weird yet touching characters</h2>
           <div className="flex flex-wrap justify-center gap-10">
-            {characters.map((character, i) => (
+            {characters.map((character, i, name) => (
               <li key={i}>
-                <CharacterCard id={i} character={character} />
+                <CharacterCard id={i} character={character} name={data.name} />
               </li>
             ))}
           </div>
@@ -131,7 +136,7 @@ function App() {
 
         <div className="flex flex-col gap-20 items-center ">
           <div className="flex gap-10 flex-col px-20 md:px-30">
-            <h2 className="lg:text-5xl text-3xl font-rubikMonoOne">Watch two colorful seasons</h2>
+            <h2 className="lg:text-5xl text-3xl font-rubikMonoOne">Watch a variety of episodes</h2>
             <div className="flex flex-col gap-5">
               <select value={season} onChange={handleChange} className="text-xl font-rubikMonoOne px-5 py-2 bg-dark text-cream text-center">
                 {uniqueSeasons.map((season) => (
@@ -189,14 +194,20 @@ function App() {
           )}
         </div>
         <Footer name={data.name} />
-        <div class="flex justify-center flex-col items-center gap-10 bg-dark py-20">
-          <p>This is where you can change the series. Beware, the site might not like it.</p>
-          <div class="flex  gap-20 md:flex-row flex-col">
+        <div className="flex justify-center flex-col items-center gap-10 bg-dark py-20">
+          <p className="text-white">This is where you can change the series. Beware, the site might not like it.</p>
+          <div className="flex  gap-20 flex-col">
             <button onClick={() => setShowID(gravityFallsID)} className="flex px-5 py-2 font-rubikMonoOne text-xl justify-center bg-cream text-primary border-2 border-primary hover:cursor-pointer hover:bg-primary hover:text-cream hover:scale-105 duration-200">
               Gravity Falls : ID {gravityFallsID}
             </button>
-            <button onClick={() => setShowID(gravityFallsID)} className="flex px-5 py-2 font-rubikMonoOne text-xl justify-center bg-cream text-primary border-2 border-primary hover:cursor-pointer hover:bg-primary hover:text-cream hover:scale-105 duration-200">
-              Gravity Falls : ID {gravityFallsID}
+            <button onClick={() => setShowID(AKotSKID)} className="flex px-5 py-2 font-rubikMonoOne text-xl justify-center bg-cream text-primary border-2 border-primary hover:cursor-pointer hover:bg-primary hover:text-cream hover:scale-105 duration-200">
+              A Knight of the Seven Kingdoms : ID {AKotSKID}
+            </button>
+            <button onClick={() => setShowID(onePieceID)} className="flex px-5 py-2 font-rubikMonoOne text-xl justify-center bg-cream text-primary border-2 border-primary hover:cursor-pointer hover:bg-primary hover:text-cream hover:scale-105 duration-200">
+              One Piece : ID {onePieceID}
+            </button>
+            <button onClick={() => setShowID(errorID)} className="flex px-5 py-2 font-rubikMonoOne text-xl justify-center bg-cream text-primary border-2 border-primary hover:cursor-pointer hover:bg-primary hover:text-cream hover:scale-105 duration-200">
+              Error : ID {errorID}
             </button>
           </div>
         </div>
